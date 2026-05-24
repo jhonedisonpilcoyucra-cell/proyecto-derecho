@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Académicos y Legales - JEPY</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Barra de Navegación de la nueva página */
+        .nav-servicios {
+            background-color: #ffffff;
+            border-bottom: 3px solid #901a1e; /* Línea Guinda */
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-servicios .logo {
+            font-weight: 800;
+            color: #1a365d; /* Azul UNA */
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .nav-servicios .btn-regresar {
+            background-color: #1a365d;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .nav-servicios .btn-regresar:hover {
+            background-color: #901a1e;
+        }
+
+        /* Contenido Principal */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .header-page {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-page h1 {
+            color: #1a365d;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card-servicio {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card-servicio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .icon-box {
+            color: #901a1e;
+            margin-bottom: 15px;
+        }
+
+        .icon-box span {
+            font-size: 40px;
+        }
+
+        .card-servicio h3 {
+            color: #1a365d;
+            margin: 0 0 12px 0;
+            font-size: 20px;
+        }
+
+        .card-servicio p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #64748b;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-servicios">
+        <a href="index.html" class="logo">FCJP - UNA Puno</a>
+        <a href="index.html" class="btn-regresar">← Volver al Inicio</a>
+    </nav>
+
+    <div class="container">
+        <div class="header-page">
+            <h1>Nuestros Servicios y Portafolio Legal</h1>
+            <p style="color: #64748b; font-size: 16px;">Soluciones informáticas, análisis de expedientes y consultoría jurídica en la región Puno.</p>
+        </div>
+
+        <div class="grid-servicios">
+            <div class="card-servicio">
+                <div class="icon-box">
+                    <span class="material-symbols-outlined">folder_special</span>
+                </div>
+                <h3>Análisis de Expedientes</h3>
+                <p>Análisis crítico y estructuración de casos complejos con especial énfasis en el derecho informático, procesal penal y administrativo peruano, garantizando un enfoque académico riguroso.</p>
+            </div>
+
+            <div class="card-servicio">
+                <div class="icon-box">
+                    <span class="material-symbols-outlined">gavel</span>
+                </div>
+                <h3>Consultoría Jurídica</h3>
+                <p>Orientación preliminar en derecho constitucional, actos administrativos y litigación estratégica adaptada al dinamismo civil y comercial de las ciudades de Puno y Juliaca.</p>
+            </div>
+
+            <div class="card-servicio">
+                <div class="icon-box">
+                    <span class="material-symbols-outlined">description</span>
+                </div>
+                <h3>Documentación y Redacción</h3>
+                <p>Elaboración y revisión técnica de minutas, ensayos de jurisprudencia y recursos administrativos utilizando herramientas avanzadas de organización digital para una precisión absoluta.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html> 

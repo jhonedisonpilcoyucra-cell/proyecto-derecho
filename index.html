@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto de Derecho - JEPY</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        /* --- ESTILOS GENERALES Y CONFIGURACIÓN --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* --- BARRA DE NAVEGACIÓN SUPERIOR (Estilo MINJUS) --- */
+        .navbar {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            border-bottom: 3px solid #d92323; /* Línea roja institucional */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a365d;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #d92323;
+        }
+
+        /* --- HERO SECTION / ENCABEZADO PRINCIPAL (Estilo UNA PUNO) --- */
+        .hero {
+            position: relative;
+            /* Banner con imagen local del Lago Titicaca */
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('lago titi.jpg') no-repeat center center/cover;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            color: #2ecc71; /* Verde brillante como tu captura */
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            margin-bottom: 15px;
+            text-decoration: underline;
+        }
+
+        .hero p {
+            font-style: italic;
+            font-size: 18px;
+            margin: 8px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            max-width: 700px;
+        }
+
+        /* Logos flotantes a la derecha del banner */
+        .hero-logos {
+            position: absolute;
+            right: 40px;
+            top: 10%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-logos img {
+            width: 120px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* --- TARJETAS DE SECCIÓN PRINCIPALES (Combinación SPIJ y tu menú) --- */
+        .main-container {
+            max-width: 1200px;
+            margin: -50px auto 40px auto; /* Hace que flote sobre el banner */
+            position: relative;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #901a1e; /* Rojo vino elegante institucional */
+            color: white;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: #b02328;
+        }
+
+        .card-link {
+            display: block;
+            text-decoration: none;
+            color: white !important;
+        }
+
+        .card-link:hover {
+            transform: translateY(-5px);
+            transition: transform 0.2s ease;
+        }
+
+        .card-servicio-roja {
+            background-color: #901a1e;
+            color: white;
+            border-radius: 8px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .card-servicio-roja:hover {
+            transform: translateY(-5px);
+            background-color: #b02328;
+        }
+
+        .card-servicio-roja .icon-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            margin: 0 auto 15px;
+        }
+
+        .card-servicio-roja .icon-box .material-symbols-outlined {
+            font-size: 36px;
+            color: white;
+        }
+
+        .card span.icon {
+            font-size: 50px;
+            color: #ffffff;
+        }
+
+        .card h3 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* --- SECCIÓN DE CONTENIDO ADICIONAL / SUBIR TRABAJOS --- */
+        .upload-section {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .upload-section h2 {
+            color: #1a365d;
+            margin-bottom: 15px;
+        }
+
+        .btn-upload {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background 0.3s;
+        }
+
+        .btn-upload:hover {
+            background-color: #27ae60;
+        }
+        
+        /* --- COMPORTAMIENTO GENERAL --- */
+        html {
+            scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en el menú */
+        }
+
+        /* --- ESTILOS DEL VISUALIZADOR INTERACTIVO --- */
+        .slideshow-section {
+            max-width: 1100px;
+            margin: 80px auto;
+            padding: 0 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .identity-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .identity-header h2 {
+            font-size: 30px;
+            color: #1a365d; /* Azul UNA Puno */
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .identity-header h2 a:hover {
+            color: #901a1e !important; /* Cambia a guinda al pasar el mouse */
+        }
+
+        .identity-header .sub {
+            color: #901a1e; /* Guinda institucional */
+            font-size: 15px;
+            text-transform: uppercase;
+            font-weight: 600;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .slideshow-container {
+            max-width: 100%;
+            position: relative;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            height: 480px;
+        }
+
+        .my-slide {
+            display: none;
+            height: 100%;
+        }
+
+        .slide-content-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            height: 100%;
+        }
+
+        .slide-text {
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #1a365d;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .slide-text h3 {
+            font-size: 26px;
+            color: #1a365d;
+            margin: 0 0 20px 0;
+        }
+
+        .slide-text p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #4a5568;
+            text-align: justify;
+            margin: 0;
+        }
+
+        .slide-image-box {
+            height: 100%;
+            background: #f7fafc;
+        }
+
+        .slide-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Para que los escudos no se deformen ni se corten */
+            padding: 20px;
+        }
+
+        .lawyer-theme {
+            background-color: #fcf8f8;
+        }
+        
+        .tag-lawyer { color: #901a1e; }
+        .lawyer-theme h3 { color: #901a1e; }
+
+        .slide-list {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        .slide-list li {
+            font-size: 14.5px;
+            color: #4a5568;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .slide-list li span {
+            color: #2ecc71;
+            font-size: 18px;
+        }
+
+        /* Diapositiva de Portada */
+        .slide-cover-bg {
+            background-size: cover;
+            background-position: center;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .slide-cover-content h1 {
+            font-size: 38px;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .slide-subtitle {
+            font-size: 19px;
+            color: #f1f5f9;
+            font-style: italic;
+            margin: 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .badge-uni {
+            background: #901a1e;
+            color: white;
+            padding: 5px 15px;
+            font-weight: 700;
+            font-size: 12px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* Botones del visualizador */
+        .prev-btn, .next-btn {
+            cursor: pointer;
+            position: absolute;
+            bottom: 25px;
+            padding: 10px 18px;
+            color: #1a365d;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            font-weight: bold;
+            font-size: 13px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .prev-btn { left: 60px; }
+        .next-btn { left: 170px; }
+
+        .prev-btn:hover, .next-btn:hover {
+            background-color: #1a365d;
+            color: white;
+            border-color: #1a365d;
+        }
+
+        .slides-dots {
+            position: absolute;
+            bottom: 33px;
+            right: 60px;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 10px;
+            width: 10px;
+            margin: 0 4px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: #1a365d;
+        }
+
+        .fade {
+            animation-name: fadeAnim;
+            animation-duration: 0.4s;
+        }
+
+        @keyframes fadeAnim {
+            from { opacity: 0.5; } 
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 800px) {
+            .slide-content-grid { grid-template-columns: 1fr; }
+            .slide-image-box { display: none; }
+            .slideshow-container { height: auto; min-height: 420px; }
+            .prev-btn, .next-btn { bottom: 15px; }
+            .slides-dots { bottom: 23px; }
+            .slide-text { padding: 40px 30px 80px 30px; }
+        }
+
+        /* --- PIE DE PÁGINA Y REDES SOCIALES --- */
+        .footer-contacto {
+            background-color: #1a365d; /* Azul oscuro institucional */
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 4px solid #d92323; /* Detalle en rojo */
+        }
+
+        .footer-contacto h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .redes-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .btn-contacto {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        /* Efectos dinámicos al pasar el mouse (Hover) */
+        .btn-contacto:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-contacto.ws:hover {
+            background-color: #25D366; /* Verde WhatsApp */
+        }
+
+        .btn-contacto.fb:hover {
+            background-color: #1877F2; /* Azul Facebook */
+        }
+
+        .btn-contacto.mail:hover {
+            background-color: #ea4335; /* Rojo Gmail */
+        }
+
+        .btn-contacto span {
+            font-size: 28px;
+        }
+
+        .footer-creditos {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        /* Esto compensa el menú fijo de arriba y le da espacio al footer para subir por completo */
+        #contacto-directo {
+            scroll-margin-top: 100px;
+            padding-bottom: 40px;
+        }
+
+        /* --- EFECTO MUNDIAL: LETRAS EN CAÍDA Y REBOTE --- */
+        .uni-title {
+            display: inline-block;
+            font-weight: 900;
+            font-size: 26px;
+            text-transform: uppercase;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .uni-title .word {
+            display: inline-block;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+
+        /* Cada letra individual */
+        .uni-title span span {
+            display: inline-block;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.2));
+            /* Animación inicial de caída al cargar la página */
+            animation: caidaRegreso 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        /* Retraso progresivo para que las letras caigan una por una (efecto ola) */
+        .uni-title span span:nth-child(odd) { animation-delay: 0.1s; }
+        .uni-title span span:nth-child(even) { animation-delay: 0.2s; }
+        .uni-title span span:nth-child(3n) { animation-delay: 0.3s; }
+
+        /* Asignación de colores de banderas a los degradados de las letras */
+        .arg span {
+            background-image: linear-gradient(to bottom, #74acdf 0%, #74acdf 33.3%, #ffffff 33.3%, #ffffff 66.6%, #74acdf 66.6%, #74acdf 100%);
+            -webkit-text-stroke: 0.5px #5587b3;
+        }
+        .bra span {
+            background-image: linear-gradient(to bottom, #009c3b 0%, #009c3b 25%, #ffdf00 25%, #ffdf00 75%, #009c3b 75%, #009c3b 100%);
+        }
+        .col span {
+            background-image: linear-gradient(to bottom, #fcd116 0%, #fcd116 50%, #003893 50%, #003893 75%, #ce1126 75%, #ce1126 100%);
+        }
+        .per span {
+            background-image: linear-gradient(to right, #d91d24 0%, #d91d24 33.3%, #ffffff 33.3%, #ffffff 66.6%, #d91d24 66.6%, #d91d24 100%);
+            -webkit-text-stroke: 0.5px #b0151a;
+        }
+
+        /* Añadimos los iconos decorativos tradicionales a los extremos */
+        .uni-title::before { content: "⚽"; margin-right: 10px; display: inline-block; }
+        .uni-title::after { content: "🏆"; margin-left: 10px; display: inline-block; }
+
+        /* KEYFRAME: Letras caen desordenadas, rotan y regresan a su sitio con rebote */
+        @keyframes caidaRegreso {
+            0% {
+                transform: translateY(-80px) rotate(45deg);
+                opacity: 0;
+            }
+            60% {
+                transform: translateY(10px) rotate(-10deg);
+                opacity: 1;
+            }
+            80% {
+                transform: translateY(-5px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Clase dinámica que se activa con JS para repetir la caída */
+        .efecto-caida span span {
+            animation: none;
+            word-break: keep-all;
+        }
+
+        /* Centrar el CAPTCHA con un espacio ordenado */
+        .g-recaptcha {
+            display: flex;
+            justify-content: center;
+            margin: 25px 0;
+        }
+
+        /* Pantalla completa de fondo */
+        #bloqueo-captcha {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Caja blanca central */
+        .contenedor-bloqueo {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .contenedor-bloqueo h2 {
+            color: #800020;
+            margin-bottom: 10px;
+        }
+
+        .contenedor-bloqueo p {
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div id="bloqueo-captcha">
+        <div class="contenedor-bloqueo">
+            <h2>Verificación de Seguridad</h2>
+            <p>Por favor, demuestra que no eres un robot para ingresar al portafolio.</p>
+            <div class="g-recaptcha" data-sitekey="6LfOtPksAAAAAMht7Q0mpempKoTi_OckxdOlZdfK" data-callback="desbloquearPagina"></div>
+        </div>
+    </div>
+
+    <div id="contenido-pagina" style="display: none;">
+
+    <nav class="navbar">
+        <div class="nav-logo">
+            <h1 class="uni-title" id="titulo-mundial">
+                <span class="word arg">
+                    <span>U</span><span>n</span><span>i</span><span>v</span><span>e</span><span>r</span><span>s</span><span>i</span><span>d</span><span>a</span><span>d</span>
+                </span>
+                <span class="word bra">
+                    <span>N</span><span>a</span><span>c</span><span>i</span><span>o</span><span>n</span><span>a</span><span>l</span>
+                </span>
+                <span class="word col">
+                    <span>d</span><span>e</span><span>l</span>
+                </span>
+                <span class="word per">
+                    <span>A</span><span>l</span><span>t</span><span>i</span><span>p</span><span>l</span><span>a</span><span>n</span><span>o</span>
+                </span>
+            </h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#quienes-somos">¿Quiénes Somos?</a></li>
+            <li><a href="#">Servicios</a></li>
+            <li><a href="#contacto-directo">Contáctenos</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>PROYECTO DE DERECHO - JEPY</h1>
+            <p>"Conocimiento, ética y compromiso jurídico."</p>
+            <p>"Formándome hoy para defender tus derechos mañana."</p>
+            <p><strong>JEPY</strong> | Pasión por el Derecho y la Justicia</p>
+        </div>
+
+        <div class="hero-logos">
+            <img src="descarga (1).jpg" alt="Logotipo Jurídicas y Políticas">
+            
+            <img src="images (2).jpg" alt="Logotipo Universidad">
+            
+            <img src="ChatGPT Image 23 may 2026, 12_25_31 p.m..png" alt="Logotipo Pilco Yucra">
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="cards-grid">
+            
+            <a href="https://drive.google.com/drive/folders/1MhVmVjp9BnPXb0gFKpFmppzhFTGVX1ur?usp=sharing" target="_blank" class="card-link" style="text-decoration: none; color: inherit;">
+                <div class="card-servicio-roja">
+                    <div class="icon-box">
+                        <span class="material-symbols-outlined">menu_book</span> 
+                    </div>
+                    <h3>EXPEDIENTES</h3>
+                </div>
+            </a>
+
+            <a href="https://lpderecho.pe/" target="_blank" class="card-link" style="text-decoration: none; color: inherit;">
+                <div class="card-servicio-roja">
+                    <div class="icon-box">
+                        <span class="material-symbols-outlined">analytics</span> 
+                    </div>
+                    <h3>CONSULTA EN LÍNEA</h3>
+                </div>
+            </a>
+
+            <a href="#" class="card">
+                <span class="icon material-symbols-outlined">picture_as_pdf</span>
+                <h3>PDF sobre Documentos de Derecho</h3>
+            </a>
+
+        </div>
+    </main>
+
+    <section id="quienes-somos" class="slideshow-section">
+        <div class="identity-header">
+            <h2>
+                <a href="https://derecho.unap.edu.pe/portafolios/login.php" target="_blank" style="color: #1a365d; text-decoration: none; transition: color 0.2s;">
+                    Identidad y Proyección Profesional
+                </a>
+            </h2>
+            
+            <a href="https://derecho.unap.edu.pe/" target="_blank" style="color: #901a1e; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 5px; transition: color 0.3s ease;">
+                FACULTAD DE CIENCIAS JURÍDICAS Y POLÍTICAS - UNA PUNO
+            </a>
+        </div>
+
+        <div class="slideshow-container">
+            
+            <div class="my-slide fade">
+                <div class="slide-cover-bg" style="background-image: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('lago titi.jpg');">
+                    <div class="slide-cover-content">
+                        <span class="badge-uni">UNA PUNO</span>
+                        <h1>Jhon Edison Pilco Yucra</h1>
+                        <p class="slide-subtitle">Formación Jurídica Crítica y Compromiso Social en el Altiplano</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-slide fade">
+                <div class="slide-content-grid">
+                    <div class="slide-text">
+                        <div class="slide-tag">Etapa Universitaria</div>
+                        <h3>Mi Misión como Estudiante</h3>
+                        <p>
+                            Asumo mi paso por las aulas de la Universidad Nacional del Altiplano con la firme responsabilidad de construir un criterio jurídico sólido, analítico y humano. Mi meta diaria es dominar las instituciones del derecho peruano, desarrollando habilidades críticas de argumentación que me permitan, desde mi etapa formativa, aportar con ética e integridad a nuestro entorno social.
+                        </p>
+                    </div>
+                    <div class="slide-image-box">
+                        <img src="descarga (1).jpg" alt="Escudo Ciencias Jurídicas y Políticas">
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-slide fade">
+                <div class="slide-content-grid">
+                    <div class="slide-text">
+                        <div class="slide-tag">Proyección Académica</div>
+                        <h3>Mi Visión Universitaria</h3>
+                        <p>
+                            Busco consolidarme dentro de la UNA Puno como un estudiante destacado por mi dedicación e investigación legal. Aspiro a generar un impacto positivo mediante el análisis riguroso de la jurisprudencia, promoviendo el debate alturado y participando de manera activa en los espacios académicos que conectan la teoría del derecho con las necesidades reales de los ciudadanos de nuestra región.
+                        </p>
+                    </div>
+                    <div class="slide-image-box">
+                        <img src="images (2).jpg" alt="Escudo Universidad Nacional del Altiplano">
+                    </div>
+                </div>
+            </div>
+
+            <div class="my-slide fade">
+                <div class="slide-content-grid lawyer-theme">
+                    <div class="slide-text">
+                        <div class="slide-tag tag-lawyer">Visión Altiplano</div>
+                        <h3>Abogado para la Región Puno</h3>
+                        <p>
+                            Proyecto mi futuro ejercicio profesional bajo el estandarte de una justicia transparente, ágil y de cara al ciudadano. Mi propósito es liderar una práctica legal que responda con firmeza al dinamismo comercial y civil de ciudades como Juliaca y Puno, ejerciendo la defensa penal y administrativa con una ética inquebrantable y un profundo respeto por la realidad social de nuestra tierra.
+                        </p>
+                        <ul class="slide-list">
+                            <li><span class="material-symbols-outlined" style="color: #901a1e; font-size: 16px; vertical-align: middle;">arrow_forward</span> Litigación estratégica penal y civil.</li>
+                            <li><span class="material-symbols-outlined" style="color: #901a1e; font-size: 16px; vertical-align: middle;">arrow_forward</span> Asesoramiento legal al comercio e innovación local.</li>
+                            <li><span class="material-symbols-outlined" style="color: #901a1e; font-size: 16px; vertical-align: middle;">arrow_forward</span> Defensa efectiva con enfoque social y accesible.</li>
+                        </ul>
+                    </div>
+                    <div class="slide-image-box" style="display: flex; align-items: center; justify-content: center; background: white;">
+                        <img src="ChatGPT Image 23 may 2026, 12_25_31 p.m..png" alt="Pilco Yucra Estudio Jurídico" style="max-height: 85%; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+
+            <button class="prev-btn" onclick="plusSlides(-1)">&#10094; Anterior</button>
+            <button class="next-btn" onclick="plusSlides(1)">Siguiente &#10095;</button>
+
+            <div class="slides-dots">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("my-slide");
+            let dots = document.getElementsByClassName("dot");
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            if(slides[slideIndex-1]) {
+                slides[slideIndex-1].style.display = "block";  
+            }
+            if(dots[slideIndex-1]) {
+                dots[slideIndex-1].className += " active";
+            }
+        }
+    </script>
+
+    <section class="upload-section">
+        <h2>Zona de Gestión Académica</h2>
+        <p>Envía tus informes, prácticas o expedientes directamente a la plataforma de revisión.</p>
+        <a href="https://drive.google.com/drive/folders/1OD2eRc8PpE222UJs0dRDEzbUzxPPTpgA?usp=drive_link" target="_blank" style="text-decoration: none; display: inline-block;">
+            <button class="btn-canvas" style="background-color: #2ecc71; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; transition: background 0.2s;">
+                <span class="material-symbols-outlined" style="font-size: 20px;">upload_file</span> 
+                Entrar a Canvas y Subir Trabajos
+            </button>
+        </a>
+    </section>
+
+    <section id="contacto-directo" style="scroll-margin-top: 80px;">
+        <footer class="footer-contacto">
+        
+        <div class="redes-container">
+            <a href="https://wa.me/51957533325?text=Hola%20Jhon,%20solicito%20información%20sobre%20el%20proyecto%20de%20derecho." target="_blank" class="btn-contacto ws" title="Escríbenos por WhatsApp">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.907h.004c4.368 0 7.926-3.558 7.93-7.93a7.897 7.897 0 0 0-2.327-5.594l.004-.005zm-5.604 11.948a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+                </svg>
+            </a>
+
+            <a href="https://www.facebook.com/share/1BGGQxUtr5/" target="_blank" class="btn-contacto fb" title="Síguenos en Facebook">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                </svg>
+            </a>
+
+            <a href="mailto:jhonedisonpilcoyucra@gmail.com?subject=Consulta%20Jurídica" class="btn-contacto mail" title="Envíanos un Correo">
+                <span class="material-symbols-outlined">mail</span>
+            </a>
+        </div>
+
+        <div class="footer-creditos">
+            <p>&copy; 2026 Jhon Edison Pilco Yucra - Todos los derechos reservados</p>
+            <p>Facultad de Ciencias Jurídicas y Políticas - UNA Puno</p>
+        </div>
+    </footer>
+    </section>
+
+    <script>
+        const titulo = document.getElementById('titulo-mundial');
+
+        // Función optimizada para lanzar confeti estilo "Campeón del Mundo"
+        function lanzarConfetiMundial() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0, y: 0.85 },
+                    colors: ['#74acdf', '#ffdf00', '#009c3b', '#d91d24', '#ffffff']
+                });
+                confetti({
+                    particleCount: 100,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1, y: 0.85 },
+                    colors: ['#74acdf', '#ffdf00', '#009c3b', '#d91d24', '#ffffff']
+                });
+            } else {
+                console.log("La librería de confeti aún no ha cargado.");
+            }
+        }
+
+        function reiniciarAnimacionLetras() {
+            const letras = titulo.querySelectorAll('span span');
+            letras.forEach(letra => {
+                letra.style.animation = 'none';
+                void letra.offsetHeight;
+                letra.style.animation = 'caidaRegreso 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both';
+            });
+        }
+
+        setInterval(() => {
+            lanzarConfetiMundial();
+            setTimeout(reiniciarAnimacionLetras, 400);
+        }, 12000);
+
+        titulo.addEventListener('click', () => {
+            lanzarConfetiMundial();
+            reiniciarAnimacionLetras();
+        });
+
+        setTimeout(lanzarConfetiMundial, 500);
+    </script>
+
+    </div>
+
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script>
+        function desbloquearPagina() {
+            document.getElementById('bloqueo-captcha').style.display = 'none';
+            document.getElementById('contenido-pagina').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
